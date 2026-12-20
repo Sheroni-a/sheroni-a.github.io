@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2d232e" />
+    <title>Sheroni Amarapala</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500&family=DM+Mono:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Your CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar" id="navbar">
+      <a href="#home" class="nav-logo">
+        <img src="logo/4.png" alt="Sheroni Amarapala" class="logo-img" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#cv">CV</a></li>
+        <li><a href="#contact">Contact Information</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="hero-greeting">Hello, my name is</p>
+        <h1 class="hero-name">Sheroni Amarapala</h1>
+        <p class="hero-title">MSc Design Engineering Student</p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">My Projects</a>
+          <a href="#contact" class="btn btn-secondary">Contact Me</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ABOUT ME SECTION ========== -->
+    <section class="about" id="about">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+          <div class="about-image">
+            <img src="images/Me/me.png" alt="Sheroni Amarapala" />
+          </div>
+          <div class="about-text">
+            <p>
+                Hello! I'm Sheroni, an MSc Design Engineering 
+                student at Imperial College London, with a BEng 
+                in Engineering Business Management from the 
+                University of Warwick.
+            </p>
+            <p>
+                I am passionate about bridging the gap between design 
+                thinking and engineering principles to create innovative 
+                solutions that are both functional and human-centred.
+            </p>
+            <p>
+                My work mainly consists of CAD modelling, rendering and 
+                human-centred design, with experience in prototyping and 
+                UI/UX design. I primarily work in Fusion 360, with 
+                experience in AutoCAD and Figma.
+            </p>
+            <p>
+                Originally from Norway, I bring an international perspective 
+                to my work. Outside of design and engineering, I am a former 
+                national and international chess player, a pursuit that has 
+                sharpened my strategic thinking and problem solving skills.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROJECTS SECTION ========== -->
+<section class="projects" id="projects">
+  <div class="container">
+    <h2 class="section-title">My Projects</h2>
+    <div class="projects-grid">
+
+      <!-- PROJECT CARD 1 -->
+      <a href="projects/project1.html" class="project-card">
+        <div class="project-overlay">
+            <span class="overlay-text">View Project</span>
+          </div>
+        <div class="project-info-top">
+          <p class="project-number">01</p>
+        </div>
+        <div class="project-image">
+          <img src="images/project1/img 1.png" alt="Project 1"
+            onerror="this.parentElement.innerHTML='<div class=img-placeholder><i class=fas fa-cube></i></div>'" />
+        </div>
+        <div class="project-info">
+          <h3 class="project-title">High-Arched Feet Flip-Flop</h3>
+          <div class="project-tags">
+            <span class="tag">3D Modelling</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- PROJECT CARD 2 -->
+      <a href="projects/project2.html" class="project-card">
+        <div class="project-overlay">
+            <span class="overlay-text">View Project</span>
+          </div>
+        <div class="project-info-top">
+          <p class="project-number">02</p>
+        </div>
+        <div class="project-image">
+          <img src="images/project2/Cover.png" alt="Project 2"
+            onerror="this.parentElement.innerHTML='<div class=img-placeholder><i class=fas fa-cube></i></div>'" />
+        </div>
+        <div class="project-info">
+          <h3 class="project-title">Thermi-On</h3>
+          <div class="project-tags">
+            <span class="tag">UI/UX</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- PROJECT CARD 3 -->
+      <a href="projects/project3.html" class="project-card">
+        <div class="project-overlay">
+            <span class="overlay-text">View Project</span>
+          </div>
+        <div class="project-info-top">
+          <p class="project-number">03</p>
+        </div>
+        <div class="project-image">
+          <img src="images/project3/cover.png" alt="Project 3"
+            onerror="this.parentElement.innerHTML='<div class=img-placeholder><i class=fas fa-cube></i></div>'" />
+        </div>
+        <div class="project-info">
+          <h3 class="project-title">Balance Waistband</h3>
+          <div class="project-tags">
+            <span class="tag">3D Modelling</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- PROJECT CARD 4 -->
+      <a href="projects/project4.html" class="project-card">
+        <div class="project-overlay">
+            <span class="overlay-text">View Project</span>
+          </div>
+        <div class="project-info-top">
+          <p class="project-number">04</p>
+        </div>
+        <div class="project-image">
+          <img src="images/project4/cover.png" alt="Project 4"
+            onerror="this.parentElement.innerHTML='<div class=img-placeholder><i class=fas fa-cube></i></div>'" />
+        </div>
+        <div class="project-info">
+          <h3 class="project-title">PhysiLink</h3>
+          <div class="project-tags">
+            <span class="tag">3D Modelling</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- PROJECT CARD 5 -->
+      <a href="projects/project5.html" class="project-card">
+        <div class="project-overlay">
+            <span class="overlay-text">View Project</span>
+          </div>
+        <div class="project-info-top">
+          <p class="project-number">05</p>
+        </div>
+        <div class="project-image">
+          <img src="images/project5/cover1.png" alt="Project 5"
+            onerror="this.parentElement.innerHTML='<div class=img-placeholder><i class=fas fa-cube></i></div>'" />
+        </div>
+        <div class="project-info">
+          <h3 class="project-title">Nutrient Tracker</h3>
+          <div class="project-tags">
+            <span class="tag">3D Modelling</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- PROJECT CARD 6 -->
+      <a href="projects/project6.html" class="project-card">
+        <div class="project-overlay">
+            <span class="overlay-text">View Project</span>
+          </div>
+        <div class="project-info-top">
+          <p class="project-number">06</p>
+        </div>
+        <div class="project-image">
+          <img src="images/project6/sleepmask 2.png" alt="Project 6"
+            onerror="this.parentElement.innerHTML='<div class=img-placeholder><i class=fas fa-cube></i></div>'" />
+        </div>
+        <div class="project-info">
+          <h3 class="project-title">CloudNine</h3>
+          <div class="project-tags">
+            <span class="tag">3D Modelling</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- PROJECT CARD 7 -->
+      <a href="projects/project7.html" class="project-card">
+        <div class="project-overlay">
+            <span class="overlay-text">View Project</span>
+          </div>
+        <div class="project-info-top">
+          <p class="project-number">07</p>
+        </div>
+        <div class="project-image">
+          <img src="images/project7/cover2.PNG" alt="Project 7"
+            onerror="this.parentElement.innerHTML='<div class=img-placeholder><i class=fas fa-cube></i></div>'" />
+        </div>
+        <div class="project-info">
+          <h3 class="project-title">Puzzle Coaster</h3>
+          <div class="project-tags">
+            <span class="tag">3D Modelling</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- PROJECT CARD 8 -->
+      <a href="projects/project8.html" class="project-card">
+        <div class="project-overlay">
+            <span class="overlay-text">View Project</span>
+          </div>
+        <div class="project-info-top">
+          <p class="project-number">08</p>
+        </div>
+        <div class="project-image">
+          <img src="images/project8/4.PNG" alt="Project 8"
+            onerror="this.parentElement.innerHTML='<div class=img-placeholder><i class=fas fa-cube></i></div>'" />
+        </div>
+        <div class="project-info">
+          <h3 class="project-title">Sim Rig</h3>
+          <div class="project-tags">
+            <span class="tag">3D Modelling</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- PROJECT CARD 9 -->
+      <a href="projects/project9.html" class="project-card">
+        <div class="project-overlay">
+            <span class="overlay-text">View Project</span>
+          </div>
+        <div class="project-info-top">
+          <p class="project-number">09</p>
+        </div>
+        <div class="project-image">
+          <img src="images/project9/2.png" alt="Project 9"
+            onerror="this.parentElement.innerHTML='<div class=img-placeholder><i class=fas fa-cube></i></div>'" />
+        </div>
+        <div class="project-info">
+          <h3 class="project-title">Piston & Con-Rod Drawing</h3>
+          <div class="project-tags">
+            <span class="tag">3D Modelling</span>
+            <span class="tag">2D Drawing</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+    <!-- ========== CV SECTION ========== -->
+    <section class="cv-section" id="cv">
+      <div class="container">
+        <h2 class="section-title">My CV</h2>
+        <div class="cv-content">
+          <a href="Sheroni CV.pdf" download class="btn btn-primary">
+            <i class="fas fa-download"></i> Download CV
+          </a>
+        </div>
+      </div>
+    </section>
+    <!-- ========== CONTACT SECTION ========== -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2 class="section-title">Contact Me</h2>
+        <p class="section-subtitle">
+          Feel free to reach out for opportunities or collaborations
+        </p>
+        <div class="contact-links">
+          <a href="mailto:sheroni@hotmail.no" class="contact-card">
+            <i class="fas fa-envelope"></i>
+            <span>sheroni@hotmail.no</span>
+          </a>
+          <a
+            href="http://www.linkedin.com/in/sheroni-amarapala/"
+            target="_blank"
+            class="contact-card"
+          >
+            <i class="fab fa-linkedin"></i>
+            <span>Sheroni Amarapala</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+      <p>Designed & Built by <strong>Sheroni Amarapala</strong> · 2026</p>
+    </footer>
+
+    <!-- Your JavaScript -->
+    <script src="script.js"></script>
+  </body>
+</html>

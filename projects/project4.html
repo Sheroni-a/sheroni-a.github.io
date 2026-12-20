@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2d232e" />
+    <title>PhysiLink | Sheroni Amarapala</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500&family=DM+Mono:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Three.js for 3D viewer -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="../style.css" />
+
+    <!-- Project Page Styles -->
+    <style>
+      /* ========== EDITORIAL PROJECT PAGE ========== */
+      .project-page-wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 40px 40px;
+      }
+
+      /* Back Button */
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+        margin-bottom: 30px;
+        transition: var(--transition);
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      .back-btn:hover {
+        color: var(--text-primary);
+        gap: 12px;
+      }
+
+      /* Hero Image */
+      .editorial-hero {
+        width: 100%;
+        height: 580px;
+        object-fit: contain;
+        border-radius: var(--border-radius);
+        display: block;
+        margin-bottom: 48px;
+      }
+
+      /* Project Header */
+      .editorial-header {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 32px;
+      }
+
+      .editorial-meta {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .editorial-number {
+        font-family: var(--font-heading);
+        font-size: 2rem;
+        color: var(--text-secondary);
+        text-decoration: underline;
+        text-underline-offset: 6px;
+      }
+
+      .editorial-title {
+        font-family: var(--font-heading);
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 700;
+        color: var(--text-primary);
+        line-height: 1.1;
+      }
+
+      /* Divider */
+      .editorial-divider {
+        width: 100%;
+        height: 1px;
+        background: rgba(240, 235, 220, 0.1);
+        margin: 32px 0 24px 0;
+      }
+
+      /* Section Label */
+      .editorial-section-label {
+        font-family: var(--font-heading);
+        font-size: 1.2rem;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        margin-bottom: 24px;
+      }
+
+      /* Text Content */
+      .editorial-text {
+        max-width: 700px;
+        margin-bottom: 32px;
+      }
+
+      .editorial-text h2 {
+        font-family: var(--font-heading);
+        font-size: 1.6rem;
+        color: var(--text-primary);
+        margin-bottom: 16px;
+        font-weight: 600;
+      }
+
+      .editorial-text p {
+        font-family: var(--font);
+        font-size: 1rem;
+        color: var(--text-secondary);
+        line-height: 1.9;
+        margin-bottom: 16px;
+      }
+
+      /* ========== THREE.JS 3D VIEWER ========== */
+      .viewer-wrap {
+        width: 100%;
+        margin-bottom: 24px;
+      }
+
+      .stl-viewer {
+        width: 80%;
+        height: 450px;
+        border-radius: 8px;
+        background: #534b52;
+        margin: 0 auto;
+        display: block;
+      }
+
+      .stl-viewer:active {
+        cursor: grabbing;
+      }
+
+      .viewer-hint {
+        text-align: center;
+        font-family: var(--font);
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+        letter-spacing: 1px;
+        margin-top: 12px;
+        margin-bottom: 32px;
+      }
+
+      /* ========== IMAGE GRID ========== */
+      .editorial-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        row-gap: 40px;
+        margin-bottom: 60px;
+      }
+
+      .editorial-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        row-gap: 40px;
+        margin-bottom: 60px;
+      }
+
+      .editorial-grid img,
+      .editorial-grid-2 img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: contain;
+        border-radius: 8px;
+        border: none;
+        transition: var(--transition);
+        cursor: pointer;
+        background: var(--bg-card);
+        padding: 16px;
+      }
+
+      .editorial-grid img:hover,
+      .editorial-grid-2 img:hover {
+        transform: scale(1.02);
+      }
+
+      /* ========== ANIMATIONS ========== */
+      .animations-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+        margin-bottom: 60px;
+      }
+
+      .animations-grid video {
+        width: 100%;
+        border-radius: 8px;
+        display: block;
+        background: var(--bg-card);
+      }
+
+      /* ========== LIGHTBOX ========== */
+      .lightbox {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(45, 35, 46, 0.95);
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+        cursor: default;
+      }
+
+      .lightbox.open {
+        display: flex;
+      }
+
+      .lightbox-img {
+        max-width: 80%;
+        max-height: 85vh;
+        object-fit: contain;
+        border-radius: 8px;
+      }
+
+      .lightbox-close {
+        position: absolute;
+        top: 24px;
+        right: 32px;
+        color: var(--text-primary);
+        font-size: 1.5rem;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .lightbox-close:hover {
+        color: var(--text-secondary);
+      }
+
+      .lightbox-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 1px solid rgba(240, 235, 220, 0.2);
+        color: var(--text-primary);
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: var(--transition);
+        font-size: 1rem;
+      }
+
+      .lightbox-arrow:hover {
+        background: rgba(240, 235, 220, 0.1);
+        border-color: var(--text-primary);
+      }
+
+      .lightbox-prev { left: 32px; }
+      .lightbox-next { right: 32px; }
+
+      .lightbox-counter {
+        position: absolute;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: var(--text-secondary);
+        font-family: var(--font-heading);
+        font-size: 0.9rem;
+        letter-spacing: 2px;
+      }
+
+      /* ========== PROJECT NAV ========== */
+      .project-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 60px;
+        border-top: 1px solid rgba(240, 235, 220, 0.1);
+        margin-top: 60px;
+      }
+
+      .project-nav a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: var(--transition);
+      }
+
+      .project-nav a:hover {
+        color: var(--text-primary);
+      }
+
+      /* ========== RESPONSIVE ========== */
+      @media (max-width: 768px) {
+        .project-page-wrap {
+          padding: 80px 24px;
+        }
+
+        .editorial-hero {
+          height: 280px;
+        }
+
+        .editorial-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .editorial-grid-2 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .stl-viewer {
+          width: 100%;
+          height: 300px;
+        }
+
+        .animations-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="project-page">
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar" id="navbar">
+      <a href="../index.html" class="nav-logo">
+        <img src="../logo/4.png" alt="Sheroni Amarapala" class="logo-img" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#cv">CV</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <div class="project-page-wrap">
+
+      <!-- Back Button -->
+      <a href="../index.html#projects" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Projects
+      </a>
+
+      <!-- Hero Image -->
+      <img
+        src="../images/project4/cover.png"
+        alt="PhysiLink"
+        class="editorial-hero"
+        onerror="this.style.display='none'"
+      />
+
+      <!-- Project Header -->
+      <div class="editorial-header">
+        <div class="editorial-meta">
+          <span class="editorial-number">04</span>
+        </div>
+        <h1 class="editorial-title">PhysiLink</h1>
+      </div>
+
+      <div class="editorial-divider"></div>
+
+      <!-- Overview -->
+      <div class="editorial-text">
+        <h2>Overview</h2>
+        <p>
+          As part of the Design Engineering Practice group project at Imperial 
+          College London, our group was tasked with addressing a real-world 
+          healthcare challenge within the theme of telemedicine. We created 
+          PhysiLink, a remote cardiac assessment device designed to detect oedema 
+          in the legs of elderly patients and transmit physical examination data 
+          directly to cardiologists, enabling early intervention and reducing the 
+          risk of critical deterioration.
+        </p>
+      </div>
+
+      <div class="editorial-divider"></div>
+
+      <!-- Leg Band STL + Renders -->
+      <p class="editorial-section-label">Leg Band</p>
+      <div class="viewer-wrap">
+        <canvas class="stl-viewer" id="leg-band-viewer"></canvas>
+        <p class="viewer-hint">
+          <i class="fas fa-mouse"></i> &nbsp; Click &amp; drag to rotate 
+          &nbsp;·&nbsp; Scroll to zoom &nbsp;·&nbsp; Right click to pan
+        </p>
+      </div>
+
+      <div class="editorial-grid" id="grid-legband">
+        <img src="../images/project4/LegBand Front.jpg" alt="Leg Band Image 1" onclick="openLightbox(this, '#grid-legband')" onerror="this.style.display='none'" />
+        <img src="../images/project4/LegBand Back.jpg" alt="Leg Band Image 2" onclick="openLightbox(this, '#grid-legband')" onerror="this.style.display='none'" />
+        <img src="../images/project4/LegBand Top Front.jpg" alt="Leg Band Image 3" onclick="openLightbox(this, '#grid-legband')" onerror="this.style.display='none'" />
+        <img src="../images/project4/LegBand Top Back.jpg" alt="Leg Band Image 4" onclick="openLightbox(this, '#grid-legband')" onerror="this.style.display='none'" />
+        <img src="../images/project4/Focus Temp and Electrodes.jpg" alt="Leg Band Image 5" onclick="openLightbox(this, '#grid-legband')" onerror="this.style.display='none'" />
+        <img src="../images/project4/Exploded View.png" alt="Leg Band Image 6" onclick="openLightbox(this, '#grid-legband')" onerror="this.style.display='none'" />
+      </div>
+
+      <div class="editorial-divider"></div>
+
+      <!-- Controller STL + Renders -->
+      <p class="editorial-section-label">Controller</p>
+      <div class="viewer-wrap">
+        <canvas class="stl-viewer" id="controller-viewer"></canvas>
+        <p class="viewer-hint">
+          <i class="fas fa-mouse"></i> &nbsp; Click &amp; drag to rotate 
+          &nbsp;·&nbsp; Scroll to zoom &nbsp;·&nbsp; Right click to pan
+        </p>
+      </div>
+
+      <div class="editorial-grid-2" id="grid-controller">
+        <img src="../images/project4/Controller view.png" alt="Controller Image 1" onclick="openLightbox(this, '#grid-controller')" onerror="this.style.display='none'" />
+        <img src="../images/project4/Controller.png" alt="Controller Image 2" onclick="openLightbox(this, '#grid-controller')" onerror="this.style.display='none'" />
+        <img src="../images/project4/Controller Front.jpg" alt="Controller Image 3" onclick="openLightbox(this, '#grid-controller')" onerror="this.style.display='none'" />
+        <img src="../images/project4/Controller SIde.jpg" alt="Controller Image 4" onclick="openLightbox(this, '#grid-controller')" onerror="this.style.display='none'" />
+      </div>
+
+      <div class="editorial-divider"></div>
+
+      <!-- My Role -->
+      <div class="editorial-text">
+        <h2>My Role</h2>
+        <p>
+          I was responsible for designing the CAD model and producing the 
+          renderings in Fusion 360, translating our team's concept into a fully 
+          detailed 3D model. The final design features a multi-layer leg cuff 
+          incorporating embedded electrodes for bioimpedance spectroscopy, a 
+          temperature sensor, and a micro linear actuator with rotary encoder to 
+          automate cuff compression and measure calf diameter. The exploded views 
+          I modelled illustrate the inner, middle, and outer cuff layers alongside 
+          the actuator housing, PCB, pulley mechanism, and rechargeable battery. 
+          Alongside the cuff, I also modelled a standalone controller unit designed 
+          for elderly users without smartphone access, ensuring equitable usability.
+        </p>
+      </div>
+
+      <div class="editorial-divider"></div>
+
+      <!-- Animations -->
+      <p class="editorial-section-label">Animations</p>
+      <div style="display: flex; gap: 24px; justify-content: center; margin-bottom: 60px; align-items: flex-start;">
+        <video controls style="width: 45%; border-radius: 8px; display: block; aspect-ratio: 16/9; object-fit: contain; background: var(--bg-card);">
+            <source src="../images/project4/Actuator Animation.mov" type="video/quicktime" />
+            <source src="../images/project4/Actuator Animation.mov" type="video/mp4" />
+        </video>
+        <video controls style="width: 45%; border-radius: 8px; display: block; aspect-ratio: 16/9; object-fit: contain; background: var(--bg-card);">
+            <source src="../images/project4/Controller Animation.mov" type="video/quicktime" />
+            <source src="../images/project4/Controller Animation.mov" type="video/mp4" />
+        </video>
+      </div>
+
+      <div class="editorial-divider"></div>
+
+      <!-- Outcome -->
+      <div class="editorial-text">
+        <h2>Outcome</h2>
+        <p>
+          This project brought together hardware design, electronics integration, 
+          and healthcare-focused thinking, allowing me to develop my technical CAD 
+          skills while contributing to a meaningful, human-centred engineering 
+          solution.
+        </p>
+      </div>
+
+      <!-- Project Navigation -->
+      <div class="project-nav">
+        <a href="project3.html">
+          <i class="fas fa-arrow-left"></i> Previous Project
+        </a>
+        <a href="project5.html">
+          Next Project <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+      <p>Designed &amp; Built by <strong>Sheroni Amarapala</strong> &middot; 2026</p>
+    </footer>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+      <span class="lightbox-close" onclick="closeLightbox()">
+        <i class="fas fa-times"></i>
+      </span>
+      <button class="lightbox-arrow lightbox-prev" onclick="changeImage(-1)">
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <img class="lightbox-img" id="lightbox-img" src="" alt="Expanded Image" />
+      <button class="lightbox-arrow lightbox-next" onclick="changeImage(1)">
+        <i class="fas fa-arrow-right"></i>
+      </button>
+      <div class="lightbox-counter" id="lightbox-counter"></div>
+    </div>
+
+    <script src="../script.js"></script>
+
+    <script>
+      // ========== LEG BAND STL VIEWER ==========
+      const legCanvas = document.getElementById("leg-band-viewer");
+      const legRenderer = new THREE.WebGLRenderer({ canvas: legCanvas, antialias: true, alpha: true });
+      legRenderer.setSize(legCanvas.clientWidth, legCanvas.clientHeight);
+      legRenderer.setPixelRatio(window.devicePixelRatio);
+      legRenderer.setClearColor(0x534b52, 1);
+
+      const legScene = new THREE.Scene();
+      const legCamera = new THREE.PerspectiveCamera(45, legCanvas.clientWidth / legCanvas.clientHeight, 0.1, 1000);
+      legCamera.position.set(0, 0, 100);
+
+      const legAmbient = new THREE.AmbientLight(0xf1f0ea, 0.6);
+      legScene.add(legAmbient);
+      const legDir1 = new THREE.DirectionalLight(0xf1f0ea, 0.8);
+      legDir1.position.set(1, 2, 3);
+      legScene.add(legDir1);
+      const legDir2 = new THREE.DirectionalLight(0xf1f0ea, 0.4);
+      legDir2.position.set(-1, -1, -2);
+      legScene.add(legDir2);
+
+      const legControls = new THREE.OrbitControls(legCamera, legRenderer.domElement);
+      legControls.enableDamping = true;
+      legControls.dampingFactor = 0.05;
+      legControls.autoRotate = true;
+      legControls.autoRotateSpeed = 1.5;
+
+      const legLoader = new THREE.STLLoader();
+      legLoader.load(
+        "../images/project4/Leg Band.stl",
+        function (geometry) {
+          geometry.computeBoundingBox();
+          const center = new THREE.Vector3();
+          geometry.boundingBox.getCenter(center);
+          geometry.translate(-center.x, -center.y, -center.z);
+          const size = new THREE.Vector3();
+          geometry.boundingBox.getSize(size);
+          const maxDim = Math.max(size.x, size.y, size.z);
+          const scale = 100 / maxDim;
+          geometry.scale(scale, scale, scale);
+          const material = new THREE.MeshPhongMaterial({
+            color: 0xe0ddcf,
+            specular: 0x474448,
+            shininess: 40,
+          });
+          const mesh = new THREE.Mesh(geometry, material);
+          mesh.rotation.x = -Math.PI / 2;
+          legScene.add(mesh);
+        }
+      );
+
+      function animateLeg() {
+        requestAnimationFrame(animateLeg);
+        legControls.update();
+        legRenderer.render(legScene, legCamera);
+      }
+      animateLeg();
+
+      legCanvas.addEventListener("pointerdown", () => {
+        legControls.autoRotate = false;
+      });
+
+      // ========== CONTROLLER STL VIEWER ==========
+      const ctrlCanvas = document.getElementById("controller-viewer");
+      const ctrlRenderer = new THREE.WebGLRenderer({ canvas: ctrlCanvas, antialias: true, alpha: true });
+      ctrlRenderer.setSize(ctrlCanvas.clientWidth, ctrlCanvas.clientHeight);
+      ctrlRenderer.setPixelRatio(window.devicePixelRatio);
+      ctrlRenderer.setClearColor(0x534b52, 1);
+
+      const ctrlScene = new THREE.Scene();
+      const ctrlCamera = new THREE.PerspectiveCamera(45, ctrlCanvas.clientWidth / ctrlCanvas.clientHeight, 0.1, 1000);
+      ctrlCamera.position.set(0, 0, 200);
+
+      const ctrlAmbient = new THREE.AmbientLight(0xf1f0ea, 0.6);
+      ctrlScene.add(ctrlAmbient);
+      const ctrlDir1 = new THREE.DirectionalLight(0xf1f0ea, 0.8);
+      ctrlDir1.position.set(1, 2, 3);
+      ctrlScene.add(ctrlDir1);
+      const ctrlDir2 = new THREE.DirectionalLight(0xf1f0ea, 0.4);
+      ctrlDir2.position.set(-1, -1, -2);
+      ctrlScene.add(ctrlDir2);
+
+      const ctrlControls = new THREE.OrbitControls(ctrlCamera, ctrlRenderer.domElement);
+      ctrlControls.enableDamping = true;
+      ctrlControls.dampingFactor = 0.05;
+      ctrlControls.autoRotate = true;
+      ctrlControls.autoRotateSpeed = 1.5;
+
+      const ctrlLoader = new THREE.STLLoader();
+      ctrlLoader.load(
+        "../images/project4/Controller.stl",
+        function (geometry) {
+          geometry.computeBoundingBox();
+          const center = new THREE.Vector3();
+          geometry.boundingBox.getCenter(center);
+          geometry.translate(-center.x, -center.y, -center.z);
+          const size = new THREE.Vector3();
+          geometry.boundingBox.getSize(size);
+          const maxDim = Math.max(size.x, size.y, size.z);
+          const scale = 100 / maxDim;
+          geometry.scale(scale, scale, scale);
+          const material = new THREE.MeshPhongMaterial({
+            color: 0xe0ddcf,
+            specular: 0x474448,
+            shininess: 40,
+          });
+          const mesh = new THREE.Mesh(geometry, material);
+          ctrlScene.add(mesh);
+        }
+      );
+
+      function animateCtrl() {
+        requestAnimationFrame(animateCtrl);
+        ctrlControls.update();
+        ctrlRenderer.render(ctrlScene, ctrlCamera);
+      }
+      animateCtrl();
+
+      ctrlCanvas.addEventListener("pointerdown", () => {
+        ctrlControls.autoRotate = false;
+      });
+
+      // Resize handler
+      window.addEventListener("resize", () => {
+        [
+          { canvas: legCanvas, renderer: legRenderer, camera: legCamera },
+          { canvas: ctrlCanvas, renderer: ctrlRenderer, camera: ctrlCamera }
+        ].forEach(({ canvas, renderer, camera }) => {
+          const width = canvas.clientWidth;
+          const height = canvas.clientHeight;
+          renderer.setSize(width, height, false);
+          camera.aspect = width / height;
+          camera.updateProjectionMatrix();
+        });
+      });
+      // ========== LIGHTBOX ==========
+      let currentImageIndex = 0;
+      let currentImages = [];
+
+      function openLightbox(img, gridId) {
+        currentImages = Array.from(document.querySelectorAll(gridId + " img"));
+        currentImageIndex = currentImages.indexOf(img);
+        updateLightbox();
+        document.getElementById("lightbox").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeLightbox() {
+        document.getElementById("lightbox").classList.remove("open");
+        document.body.style.overflow = "auto";
+      }
+
+      function changeImage(direction) {
+        currentImageIndex = (currentImageIndex + direction + currentImages.length) % currentImages.length;
+        updateLightbox();
+      }
+
+      function updateLightbox() {
+        document.getElementById("lightbox-img").src = currentImages[currentImageIndex].src;
+        document.getElementById("lightbox-counter").textContent =
+          `${currentImageIndex + 1} / ${currentImages.length}`;
+      }
+
+      document.getElementById("lightbox").addEventListener("click", function (e) {
+        if (e.target === this) closeLightbox();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") changeImage(-1);
+        if (e.key === "ArrowRight") changeImage(1);
+      });
+      
+    </script>
+
+  </body>
+</html>

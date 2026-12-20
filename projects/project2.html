@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2d232e" />
+    <title>Thermi-On | Sheroni Amarapala</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500&family=DM+Mono:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="../style.css" />
+
+    <!-- Project Page Styles -->
+    <style>
+      /* ========== EDITORIAL PROJECT PAGE ========== */
+      .project-page-wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 40px 40px;
+      }
+
+      /* Back Button */
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+        margin-bottom: 30px;
+        transition: var(--transition);
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      .back-btn:hover {
+        color: var(--text-primary);
+        gap: 12px;
+      }
+
+      /* Hero Image */
+      .editorial-hero {
+        width: 100%;
+        height: 580px;
+        object-fit: contain;
+        border-radius: var(--border-radius);
+        display: block;
+        margin-bottom: 48px;
+      }
+
+      /* Project Header */
+      .editorial-header {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 32px;
+      }
+
+      .editorial-meta {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .editorial-number {
+        font-family: var(--font-heading);
+        font-size: 2rem;
+        color: var(--text-secondary);
+        text-decoration: underline;
+        text-underline-offset: 6px;
+      }
+
+      .editorial-tag {
+        font-family: var(--font);
+        font-size: 0.78rem;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      .editorial-title {
+        font-family: var(--font-heading);
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 700;
+        color: var(--text-primary);
+        line-height: 1.1;
+      }
+
+      .editorial-overview {
+        font-family: var(--font);
+        font-size: 1.05rem;
+        color: var(--text-secondary);
+        line-height: 1.9;
+        max-width: 700px;
+        margin-top: 8px;
+      }
+
+      /* Divider */
+      .editorial-divider {
+        width: 100%;
+        height: 1px;
+        background: rgba(240, 235, 220, 0.1);
+        margin: 32px 0 24px 0;
+      }
+
+      /* Video Section */
+      .editorial-video {
+        width: 100%;
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        margin-bottom: 60px;
+        border: 1px solid rgba(240, 235, 220, 0.1);
+      }
+
+      .editorial-video video {
+        width: 100%;
+        display: block;
+        max-height: 600px;
+        object-fit: contain;
+        background: var(--bg-secondary);
+      }
+
+      /* Slideshow */
+      .slideshow-wrap {
+        position: relative;
+        width: 100%;
+        margin-bottom: 60px;
+      }
+
+      .slideshow-container {
+        width: 100%;
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        position: relative;
+        background: var(--bg-secondary);
+      }
+
+      .slide {
+        display: none;
+        width: 100%;
+      }
+
+      .slide.active {
+        display: block;
+      }
+
+      .slide img {
+        width: 100%;
+        height: 520px;
+        object-fit: contain;
+        display: block;
+        background: var(--bg-secondary);
+      }
+
+      /* Slideshow Controls */
+      .slideshow-controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 16px;
+        padding: 0 4px;
+      }
+
+      .slide-btn {
+        background: transparent;
+        border: 1px solid rgba(240, 235, 220, 0.2);
+        color: var(--text-primary);
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: var(--transition);
+        font-size: 0.85rem;
+      }
+
+      .slide-btn:hover {
+        background: rgba(240, 235, 220, 0.1);
+        border-color: var(--text-primary);
+      }
+
+      .slide-counter {
+        font-family: var(--font-heading);
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        letter-spacing: 2px;
+      }
+
+      /* Slideshow Dots */
+      .slideshow-dots {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 16px;
+      }
+
+      .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: rgba(240, 235, 220, 0.2);
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .dot.active {
+        background: var(--text-primary);
+      }
+
+      /* Section Label e.g. APP UI, PROTOTYPE */
+      .editorial-section-label {
+        font-family: var(--font-heading);
+        font-size: 1.2rem;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        margin-bottom: 24px;
+      }
+
+      /* 3x2 Image Grid */
+      .editorial-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        row-gap: 40px;
+        margin-bottom: 60px;
+      }
+
+      .editorial-grid img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: contain;
+        border-radius: 8px;
+        border: none;
+        transition: var(--transition);
+        background: var(--bg-card);
+        padding: 16px;
+        cursor: pointer;
+      }
+
+      .editorial-grid img:hover {
+        border-color: rgba(240, 235, 220, 0.3);
+        transform: scale(1.02);
+      }
+
+      /* Text Content */
+      .editorial-text {
+        max-width: 700px;
+        margin-bottom: 32px;
+      }
+
+      .editorial-text h2 {
+        font-family: var(--font-heading);
+        font-size: 1.6rem;
+        color: var(--text-primary);
+        margin-bottom: 16px;
+        font-weight: 600;
+      }
+
+      .editorial-text p {
+        font-family: var(--font);
+        font-size: 1rem;
+        color: var(--text-secondary);
+        line-height: 1.9;
+        margin-bottom: 16px;
+      }
+
+      /* Project Nav */
+      .project-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 60px;
+        border-top: 1px solid rgba(240, 235, 220, 0.1);
+        margin-top: 60px;
+      }
+
+      .project-nav a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: var(--transition);
+      }
+
+      .project-nav a:hover {
+        color: var(--text-primary);
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .project-page-wrap {
+          padding: 80px 24px;
+        }
+
+        .editorial-hero {
+          height: 280px;
+        }
+
+        .editorial-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        video {
+          width: 60% !important;
+        }
+      }
+
+      /* ========== LIGHTBOX ========== */
+      .lightbox {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(45, 35, 46, 0.95);
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+        cursor: default;
+      }
+
+      .lightbox.open {
+        display: flex;
+      }
+
+      .lightbox-img {
+        max-width: 80%;
+        max-height: 85vh;
+        object-fit: contain;
+        border-radius: 8px;
+      }
+
+      .lightbox-close {
+        position: absolute;
+        top: 24px;
+        right: 32px;
+        color: var(--text-primary);
+        font-size: 1.5rem;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .lightbox-close:hover {
+        color: var(--text-secondary);
+      }
+
+      .lightbox-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 1px solid rgba(240, 235, 220, 0.2);
+        color: var(--text-primary);
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: var(--transition);
+        font-size: 1rem;
+      }
+
+      .lightbox-arrow:hover {
+        background: rgba(240, 235, 220, 0.1);
+        border-color: var(--text-primary);
+      }
+
+      .lightbox-prev {
+        left: 32px;
+      }
+
+      .lightbox-next {
+        right: 32px;
+      }
+
+      .lightbox-counter {
+        position: absolute;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: var(--text-secondary);
+        font-family: var(--font-heading);
+        font-size: 0.9rem;
+        letter-spacing: 2px;
+      }
+
+    </style>
+  </head>
+
+  <body class="project-page">
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar" id="navbar">
+      <a href="../index.html" class="nav-logo">
+        <img src="../logo/4.png" alt="Sheroni Amarapala" class="logo-img" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#cv">CV</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <div class="project-page-wrap">
+
+      <!-- Back Button -->
+      <a href="../index.html#projects" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Projects
+      </a>
+
+      <!-- Hero Image -->
+      <img
+        src="../images/project2/Cover.png"
+        alt="Thermi-On"
+        class="editorial-hero"
+        onerror="this.style.display='none'"
+      />
+
+      <!-- Project Header -->
+      <div class="editorial-header">
+        <div class="editorial-meta">
+          <span class="editorial-number">02</span>
+        </div>
+        <h1 class="editorial-title">Thermi-On</h1>
+      </div>
+
+      <div class="editorial-divider"></div>
+
+      <!-- Overview -->
+      <div class="editorial-text">
+        <h2>Overview</h2>
+        <p>
+          As part of the Contextual Design Engineering group project at Imperial 
+          College London, our group was tasked with designing a novel low-impact 
+          fitness product for adults aged 65 and above. We created Thermi-On, a 
+          heated wristband combining controllable therapeutic warmth with lightweight 
+          resistance stimulation, designed to address hand joint stiffness, poor 
+          circulation, and reduced dexterity in older adults. The product features a 
+          no-clasp slide-on neoprene strap with three adjustable heat levels, a 
+          two-button interface with colour-coded LEDs, and a modular layered assembly 
+          housing custom-designed PCB heaters, an Arduino Nano BLE, a 4000mAh lithium 
+          battery, and a micro vibration motor.
+        </p>
+      </div>
+
+      <div class="editorial-divider"></div>
+
+      <!-- APP UI Label + Video -->
+      <p class="editorial-section-label">App UI</p>
+      <div style="display: flex; justify-content: center; margin-bottom: 60px;">
+        <video controls style="width: 30%; border-radius: 8px; display: block;">
+          <source src="../images/project2/video 2.mov" type="video/mp4" />
+          <source src="../images/project2/video 2.mov" type="video/quicktime" />
+          Your browser does not support the video tag.
+        </video>
+      </div>
+
+      <div class="editorial-divider"></div>
+
+      <!-- My Role -->
+      <div class="editorial-text">
+        <h2>My Role</h2>
+        <p>
+          I was responsible for contributing to the physical prototyping process, 
+          which involved iterating through paper prototypes and outer form prototypes 
+          to refine the fastening mechanism, strap length, and electronics placement, 
+          as well as the stitching of the final neoprene strap. I also designed the 
+          companion app interface, which allows users to control heat levels and track 
+          daily activity metrics including steps, distance, calories, and time walked, 
+          with a leaderboard feature to encourage social engagement and motivation. 
+          The UI design process involved evaluating multiple display options, from 
+          seven-segment displays to OLED screens, before arriving at a simple 
+          LED-based interface informed by colour-blindness accessibility research.
+        </p>
+      </div>
+
+      <div class="editorial-divider"></div>
+
+      <!-- PROTOTYPE Label + Image Grid -->
+      <p class="editorial-section-label">Prototypes</p>
+      <div class="editorial-grid">
+        <img src="../images/project2/Prototype 1.png" alt="Prototype Image 1" onclick="openLightbox(this)" onerror="this.style.display='none'" />
+        <img src="../images/project2/Prototype 2.png" alt="Prototype Image 2" onclick="openLightbox(this)" onerror="this.style.display='none'" />
+        <img src="../images/project2/Prototype 3.png" alt="Prototype Image 3" onclick="openLightbox(this)" onerror="this.style.display='none'" />
+        <img src="../images/project2/Prototype 4.png" alt="Prototype Image 4" onclick="openLightbox(this)" onerror="this.style.display='none'" />
+        <img src="../images/project2/Prototype 5.png" alt="Prototype Image 5" onclick="openLightbox(this)" onerror="this.style.display='none'" />
+      </div>
+
+      <div class="editorial-divider"></div>
+
+      <!-- Outcome -->
+      <div class="editorial-text">
+        <h2>Outcome</h2>
+        <p>
+          This project strengthened my skills in iterative physical prototyping, 
+          user-centred design, and digital UI design, combining them into a 
+          functional, inclusive, and evidence-based wearable product.
+        </p>
+      </div>
+
+      <!-- Project Navigation -->
+      <div class="project-nav">
+        <a href="project1.html">
+          <i class="fas fa-arrow-left"></i> Previous Project
+        </a>
+        <a href="project3.html">
+          Next Project <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+      <p>Designed &amp; Built by <strong>Sheroni Amarapala</strong> &middot; 2026</p>
+    </footer>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+      <span class="lightbox-close" onclick="closeLightbox()">
+        <i class="fas fa-times"></i>
+      </span>
+      <button class="lightbox-arrow lightbox-prev" onclick="changeImage(-1)">
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <img class="lightbox-img" id="lightbox-img" src="" alt="Expanded Image" />
+      <button class="lightbox-arrow lightbox-next" onclick="changeImage(1)">
+        <i class="fas fa-arrow-right"></i>
+      </button>
+      <div class="lightbox-counter" id="lightbox-counter"></div>
+    </div>
+
+    <script src="../script.js"></script>
+
+    <script>
+      // ========== LIGHTBOX ==========
+      let currentImageIndex = 0;
+      const gridImages = Array.from(document.querySelectorAll(".editorial-grid img"));
+
+      function openLightbox(img) {
+        currentImageIndex = gridImages.indexOf(img);
+        updateLightbox();
+        document.getElementById("lightbox").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeLightbox() {
+        document.getElementById("lightbox").classList.remove("open");
+        document.body.style.overflow = "auto";
+      }
+
+      function changeImage(direction) {
+        currentImageIndex = (currentImageIndex + direction + gridImages.length) % gridImages.length;
+        updateLightbox();
+      }
+
+      function updateLightbox() {
+        document.getElementById("lightbox-img").src = gridImages[currentImageIndex].src;
+        document.getElementById("lightbox-counter").textContent = 
+          `${currentImageIndex + 1} / ${gridImages.length}`;
+      }
+
+      // Close when clicking outside image
+      document.getElementById("lightbox").addEventListener("click", function(e) {
+        if (e.target === this) closeLightbox();
+      });
+
+      // Keyboard navigation
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") changeImage(-1);
+        if (e.key === "ArrowRight") changeImage(1);
+      });
+    </script>
+  </body>
+</html>
